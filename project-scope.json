@@ -1,0 +1,82 @@
+{
+  "project": "isp-paideagogiki",
+  "client": "Ινστιτούτο Σύγχρονης Παιδαγωγικής (ΚΔΗΦ ΑμεΑ)",
+  "handoff_version": "1.0",
+  "generated": "2026-12-04",
+  "generated_by": "Jarvis (Windows)",
+
+  "live": {
+    "primary_domain": "isp-kdif-amea.gr",
+    "primary_status": "added_to_vercel_dns_pending",
+    "working_domain": "isp-paideagogiki.vercel.app",
+    "vercel_project": "isp-paideagogiki",
+    "vercel_project_id": "prj_HwnkSVhwofyAt5BzWc64qX5B2zvs",
+    "vercel_team_id": "team_vck7h7tKweIHIuocUbu7fKQw"
+  },
+
+  "repo": {
+    "github": "https://github.com/Panosgr1983/aionweb-isp-paideagogiki.git",
+    "local_authoritative_windows": "C:/Users/USER/Documents/AION FLOW PROJECTS/projects/isp-paideagogiki",
+    "main_branch": "main"
+  },
+
+  "database": {
+    "provider": "supabase",
+    "url": "https://rkuyccinatatqqnmqrrm.supabase.co",
+    "tenant_slug": "isp-paideagogiki",
+    "tenant_id": "00000000-0000-4000-8000-000000000001",
+    "anon_key_location": "projects/isp-paideagogiki/.env.local (VITE_SUPABASE_ANON_KEY)",
+    "service_role_key_location": "DPAPI secret 'supabase-isp-live-service-role' on Windows only",
+    "note": "Single shared DB. Both CMS write here. Text changes propagate ~60s."
+  },
+
+  "cms": {
+    "recommended": {
+      "name": "inline CMS",
+      "url": "https://isp-paideagogiki.vercel.app/admin",
+      "why": "WYSIWYG inside the site; works now; safer for this client"
+    },
+    "secondary": {
+      "name": "AION FLOW",
+      "url": "https://aion-flowv2.vercel.app",
+      "status": "multi-tenant product; circulated password INVALID as of 2026-12-04",
+      "use": "future / scale, not primary for this client"
+    }
+  },
+
+  "accounts": [
+    { "email": "info@aionweb.gr", "role": "admin", "super_admin": true, "id": "d7a64524-4afc-48b3-8128-a56b71c0b07c", "note": "ours" },
+    { "email": "admin@isp-paideagogiki.gr", "role": "admin", "super_admin": false, "id": "5d4de191-433f-4789-87b9-21df77ee3f75", "note": "client (Φώτης); password unknown/changed" }
+  ],
+  "passwords": "NEVER store in this file. Handled separately by Panos.",
+
+  "key_settings": {
+    "hero_cta_eopyy_text": "Συμβεβλημένο με τον ΕΟΠΥΥ",
+    "hero_cta_eopyy_sub": "Το πρόγραμμα είναι πλήρως επιχορηγούμενο από τον ΕΟΠΥΥ — οι ωφελούμενοι δεν επιβαρύνονται οικονομικά.",
+    "hero_cta_eopyy_link": "/contact",
+    "principles_heading": "Τέσσερις δεσμεύσεις (core_values count = 4)",
+    "school_stat_4_num": "8 (Υπηρεσίες φροντίδας)",
+    "beneficiary_ruleminder": "category 'Νοητική Υστέρηση' must have kind='beneficiary'"
+  },
+
+  "permissions": {
+    "free": ["CMS text edits", "INSERT new records", "commits on dev branches"],
+    "needs_approval": ["deploy to live", "UPDATE/DELETE production record (backup+show first)", "merge to main"],
+    "never": ["deploy over live without coordination", "guess credentials", "change DNS/nameservers", "share service-role key"]
+  },
+
+  "incident_2026_12_04": {
+    "what": "MacBook rebuilt+deployed from its own clone, over my deploy.",
+    "effect": "EOPYY badge 232px->464px; bottom hero gradient removed.",
+    "decision": "Keep current state (464px, no gradient).",
+    "lesson": "One live, one deployer at a time. Coordinate before deploy."
+  },
+
+  "preflight_checklist": [
+    "git log --oneline -5",
+    "git fetch && git status (up to date with origin/main?)",
+    "ask Panos before any deploy",
+    "text edits via /admin, not code",
+    "verify with screenshot after change"
+  ]
+}
