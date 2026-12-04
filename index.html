@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="el"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ISP Παιδαγωγική — Handoff για OpenClaw</title>
+<style>
+  :root{--ink:#0B1020;--graphite:#4A5266;--line:#D8DCE4;--paper:#F7F8FA;--signal:#2545F0;--verify:#0E7A5F;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;}
+  .wrap{max-width:900px;margin:0 auto;padding:32px 20px 80px;}
+  header.top{background:var(--ink);color:#fff;border-radius:16px;padding:28px 26px;margin-bottom:26px;}
+  header.top h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em;}
+  header.top p{margin:0;color:#c9cfdd;font-size:14px;}
+  .pill{display:inline-block;background:rgba(37,69,240,.15);color:#aab8ff;border:1px solid rgba(37,69,240,.4);border-radius:999px;padding:2px 10px;font-size:12px;margin-top:10px;}
+  .copybox{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:26px;overflow:hidden;}
+  .copybox .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#eef1f6;border-bottom:1px solid var(--line);}
+  .copybox .bar b{font-size:13px;color:var(--graphite);}
+  .copybox button{background:var(--signal);color:#fff;border:0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;}
+  .copybox button:active{transform:translateY(1px);}
+  .copybox textarea{width:100%;border:0;padding:14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1a2233;resize:vertical;}
+  .rendered{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 26px 26px;margin-bottom:26px;}
+  h2{font-size:21px;margin:26px 0 10px;letter-spacing:-.01em;border-bottom:2px solid var(--line);padding-bottom:6px;}
+  h3{font-size:17px;margin:20px 0 8px;}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+  th{background:#f0f2f7;font-weight:600;}
+  code{background:#eef1f6;padding:1px 5px;border-radius:5px;font-size:13px;}
+  pre{background:#0f1524;color:#dbe2f0;padding:14px;border-radius:10px;overflow:auto;}
+  pre code{background:none;padding:0;color:inherit;}
+  blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--signal);background:#f0f3ff;color:#2a3350;border-radius:0 8px 8px 0;}
+  .warn{background:#fff4f2;border:1px solid #ffd4cc;border-left:4px solid #e5482e;padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;}
+  .ok{background:#eefaf4;border:1px solid #c8ecdd;border-left:4px solid var(--verify);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;}
+  footer{color:var(--graphite);font-size:13px;text-align:center;margin-top:30px;}
+  @media(max-width:560px){.wrap{padding:18px 12px 60px}.rendered{padding:4px 14px 18px}}
+</style></head>
+<body><div class="wrap">
+<header class="top">
+  <h1>ISP Παιδαγωγική — Handoff</h1>
+  <p>Οδηγίες συγχρονισμού για τον OpenClaw MacBook · από Jarvis (Windows)</p>
+  <span class="pill">v1.0 · 04/12/2026 · χωρίς credentials</span>
+</header>
+
+<div class="ok"><strong>Πώς να το χρησιμοποιήσεις:</strong> πάτα <strong>«Αντιγραφή»</strong> στο κουτί και επικόλλησέ το στον MacBook agent ως μήνυμα/αρχείο γνώσης.</div>
+
+<div class="copybox">
+  <div class="bar"><b>SCOPE — τι βλέπει / τι δεν αγγίζει (για copy-paste)</b>
+    <button onclick="cp('c-scope',this)">Αντιγραφή</button></div>
+  <textarea id="c-scope" rows="14" readonly># ΤΙ ΒΛΕΠΕΙ / ΤΙ ΔΕΝ ΑΓΓΙΖΕΙ — ISP Παιδαγωγική
+
+Σκοπός: ο MacBook (και κάθε άλλος agent) να έχει **την ίδια εικόνα** με το Windows PC.
+
+---
+
+## ✅ ΒΛΕΠΕΙ (και μπορεί να δουλέψει)
+
+| Τι | Πού |
+|---|---|
+| Site (live) | `isp-paideagogiki.vercel.app` · `isp-kdif-amea.gr` (μετά το DNS) |
+| CMS | `isp-paideagogiki.vercel.app/admin` |
+| Repo | `Panosgr1983/aionweb-isp-paideagogiki` (main) |
+| Βάση | Supabase `rkuyccinatatqqnmqrrm`, tenant `isp-paideagogiki` |
+| Vercel project | `isp-paideagogiki` (team `team_vck7h7tKweIHIuocUbu7fKQw`) |
+| Τοπικός φάκελος (δικός μου/αλήθεια) | `Documents/AION FLOW PROJECTS/projects/isp-paideagogiki` |
+
+---
+
+## 🟡 ΒΛΕΠΕΙ ΑΛΛΑ ΡΩΤΑ ΠΡΙΝ
+
+- **Deploy στο live** → ρώτα Πάνο.
+- **Αλλαγή σε production εγγραφή** (UPDATE/DELETE) → backup + παρουσίαση + έγκριση.
+- **Merge σε main** → μόνο μέσω της ροής που έχει εγκριθεί.
+- **DNS / nameservers** στο Papaki → μόνο ο Πάνος (χειροκίνητα ή με ρητή οδηγία).
+
+---
+
+## ❌ ΔΕΝ ΑΓΓΙΖΕΙ
+
+| Τι | Γιατί |
+|---|---|
+| Το `dist/` του live χωρίς rebuild από το σωστό repo | Αυτό προκάλεσε το overwrite 04/12 |
+| Service-role key | Μόνο Windows DPAPI, δεν βγαίνει |
+| Λογαριασμό πελάτη (`admin@isp-paideagogiki.gr`) κωδικό | Χάθηκε/άλλαξε — reset με έγκριση |
+| Άλλα projects / άλλους clients | Δεν είναι scope του ISP |
+| `melisa-shop`, `olia`, `dialogounoisis`, `goneas-stin-praxi` | Ξεχωριστά frozen/protected projects |
+
+---
+
+## 🔑 ΚΑΝΟΝΑΣ ΧΡΥΣΟΣ
+
+&gt; **Πριν από κάθε deploy:** `git log -5` + `git fetch` + **ρώτα τον Πάνο**.
+&gt; Ένας deployer τη φορά. Το live είναι ένα.
+</textarea>
+</div>
+
+<div class="copybox">
+  <div class="bar"><b>HANDOFF — πλήρης εικόνα (για copy-paste)</b>
+    <button onclick="cp('c-handoff',this)">Αντιγραφή</button></div>
+  <textarea id="c-handoff" rows="18" readonly># HANDOFF — ISP Παιδαγωγική (για OpenClaw MacBook)
+
+**Έκδοση:** 1.0 · **Ημερομηνία:** 2026-12-04 · **Από:** Jarvis (Windows/Desktop)
+
+&gt; Διάβασέ το **ολόκληρο** πριν κάνεις οτιδήποτε σε αυτό το project.
+&gt; Συντάχθηκε μετά από συμβάν overwrite στο live (04/12/2026) — σκοπός είναι να μη ξαναγίνει.
+
+---
+
+## 1. ΠΟΙΟ ΕΙΝΑΙ ΤΟ «ΑΛΗΘΙΝΟ» LIVE
+
+| | |
+|---|---|
+| **Domain (προσωρινό)** | https://isp-paideagogiki.vercel.app |
+| **Domain (υπό σύνδεση)** | `isp-kdif-amea.gr` (+ www) — προστέθηκε στο Vercel, **λείπει DNS** |
+| **Vercel project** | `isp-paideagogiki` (`prj_HwnkSVhwofyAt5BzWc64qX5B2zvs`, team `team_vck7h7tKweIHIuocUbu7fKQw`) |
+| **Git repo** | https://github.com/Panosgr1983/aionweb-isp-paideagogiki.git |
+| **Τοπικό repo (authoritative)** | `C:\Users\USER\Documents\AION FLOW PROJECTS\projects\isp-paideagogiki` |
+
+**ΚΑΝΟΝΑΣ:** το live είναι **ένα**. Δεν υπάρχει «demo build» που μπορεί να ανέβει πάνω στο live.
+
+---
+
+## 2. ΒΑΣΗ ΔΕΔΟΜΕΝΩΝ (μία, κοινή)
+
+| | |
+|---|---|
+| **Supabase** | `https://rkuyccinatatqqnmqrrm.supabase.co` |
+| **Tenant** | `isp-paideagogiki` / `00000000-0000-4000-8000-000000000001` |
+| **Publishable/anon key** | στο `projects/isp-paideagogiki/.env.local` (VITE_SUPABASE_ANON_KEY) |
+| **Service role key** | DPAPI secret `supabase-isp-live-service-role` (μόνο στο Windows PC — **δεν** βγαίνει από εκεί) |
+
+**ΚΑΝΟΝΑΣ:** μία βάση. Και τα δύο CMS γράφουν εδώ. Άρα αλλαγή κειμένου από το ένα φαίνεται στο άλλο μέσα σε ~60".
+
+---
+
+## 3. ΠΟΙΟ CMS
+
+### ✅ ΠΡΟΤΕΙΝΟΜΕΝΟ: ενσωματωμένο CMS
+- **URL:** https://isp-paideagogiki.vercel.app/admin
+- Είναι **μέσα στο ίδιο site** → WYSIWYG, βλέπεις το αποτέλεσμα όπως βγαίνει.
+- Panels: Πίνακας · Ρυθμίσεις Site · Ιστορικό · Υπηρεσίες · Περιοχές · Αρθρογραφία · FAQ · Media · Μηνύματα · SEO · Χρήστες/Κατάσταση (super admin).
+
+### ➖ ΔΕΥΤΕΡΕΥΟΝ: AION FLOW (`aion-flowv2.vercel.app`)
+- Το multi-tenant προϊόν AION — για scale, όχι κύριο εργαλείο για αυτόν τον πελάτη.
+- ⚠️ Ο κωδικός που κυκλοφόρησε για αυτό **δεν δουλεύει** (ελέγχθηκε 04/12/2026: `Invalid login credentials`).
+
+---
+
+## 4. ΛΟΓΑΡΙΑΣΜΟΙ (επιβεβαιωμένα ID)
+
+| Email | Ρόλος | Super admin | ID |
+|---|---|---|---|
+| `info@aionweb.gr` | admin | ✅ ναι | `d7a64524-4afc-48b3-8128-a56b71c0b07c` |
+| `admin@isp-paideagogiki.gr` | admin | ❌ όχι | `5d4de191-433f-4789-87b9-21df77ee3f75` |
+
+- Το `info@aionweb.gr` = **δικό μας** super admin (πλήρη δικαιώματα σε όλα).
+- Το `admin@isp-paideagogiki.gr` = **πελάτη** (Φώτης).
+- ⚠️ **Κωδικοί δεν γράφονται σε αυτό το αρχείο.** Ο κωδικός του `info@aionweb.gr` δίνεται ξεχωριστά από τον Πάνο. Ο κωδικός του πελάτη έχει αλλάξει/χαθεί — reset μόνο με έγκριση Πάνου.
+
+---
+
+## 5. ΠΕΔΙΑ-ΚΛΕΙΔΙΑ (CMS → Ρυθμίσεις Site)
+
+| Ομάδα | Keys |
+|---|---|
+| Hero (1η διαφάνεια) | `hero_*`, `hero_cta_primary_*`, `hero_cta_secondary_*`, **`hero_cta_eopyy_text` / `hero_cta_eopyy_sub` / `hero_cta_eopyy_link`** |
+| Δεσμεύσεις | `principles_*` (⚠️ τίτλος = «Τέσσερις δεσμεύσεις», τα values είναι **4**) |
+| Στατιστικά | `school_stat_1..4_*` (⚠️ #4 «Υπηρεσίες φροντίδας» = **8**, όχι 12) |
+| Εξυπηρετούμενοι | categories με `kind='beneficiary'` (⚠️ «Νοητική Υστέρηση» **πρέπει** να έχει kind) |
+
+**Κανόνας ΕΟΠΥΥ:** για να κρυφτεί το badge → άδειασε το `hero_cta_eopyy_text` (μόνο αυτό).
+
+---
+
+## 6. ΤΙ ΕΠΙΤΡΕΠΕΤΑΙ / ΤΙ ΟΧΙ
+
+### ✅ Ελεύθερα
+- Αλλαγή **κειμένου** από το CMS (settings, services, FAQ, blog, media).
+- INSERT νέων εγγραφών.
+- Commits σε **dev branch**.
+
+### 🟡 Μόνο με έγκριση Πάνου
+- **Deploy στο live** (`isp-paideagogiki.vercel.app` / `isp-kdif-amea.gr`).
+- **UPDATE/DELETE** υπάρχουσας production εγγραφής (backup + παρουσίαση πρώτα).
+- Merge σε `main` (production).
+
+### ❌ Ποτέ
+- Deploy πάνω στο live χωρίς συνεννόηση (αυτό προκάλεσε το συμβάν 04/12).
+- Εικασίες για credentials — **δοκίμασε ή ρώτα**.
+- Αλλαγή DNS/nameservers χωρίς Πάνο.
+- Εκτύπωση/διαμοιρασμός service-role key.
+
+---
+
+## 7. ΙΣΤΟΡΙΚΟ ΣΥΜΒΑΝΤΟΣ 04/12/2026
+
+| | |
+|---|---|
+| Τι έγινε | Ο MacBook έκανε rebuild+deploy από δικό του clone, **πάνω** από το δικό μου deploy. |
+| Αποτέλεσμα | Badge ΕΟΠΥΥ 232px → **464px**, αφαιρέθηκε το gradient κάτω από το hero. |
+| Απόφαση Πάνου | **Κρατάμε τις τωρινές (464px, χωρίς gradient).** |
+| Μάθημα | Ένα live, ένας deployer τη φορά. Συνεννόηση πριν κάθε deploy. |
+
+---
+
+## 8. ΠΡΙΝ ΚΑΝΕΙΣ ΟΤΙΔΗΠΟΤΕ — CHECKLIST
+
+1. [ ] `git -C &lt;repo&gt; log --oneline -5` → δες τα τελευταία commits, **μη προσπερνάς** άλλου.
+2. [ ] `git fetch &amp;&amp; git status` → είσαι up to date με `origin/main`;
+3. [ ] Αν σκοπεύεις deploy: **ρώτα τον Πάνο πρώτα**.
+4. [ ] Αν αλλάζεις κείμενο: από το **`/admin`**, όχι από κώδικα.
+5. [ ] Μετά από κάθε αλλαγή: επαλήθευση με screenshot στο live.
+
+---
+
+## 9. ΕΠΙΚΟΙΝΩΝΙΑ ΜΕΤΑΞΥ AGENTS
+
+- Handoff log: `ops/handoff.jsonl` (τύποι: request / claim / result / note)
+- Πρωτόκολλο: `ops/HANDOFF.md`
+- **Κανόνας:** πριν από deploy, γράψε `request` και περίμενε `claim`. Ένας desktop writer τη φορά.
+</textarea>
+</div>
+
+<div class="rendered">
+<h1>ΤΙ ΒΛΕΠΕΙ / ΤΙ ΔΕΝ ΑΓΓΙΖΕΙ — ISP Παιδαγωγική</h1>
+<p>Σκοπός: ο MacBook (και κάθε άλλος agent) να έχει <strong>την ίδια εικόνα</strong> με το Windows PC.</p>
+<hr/>
+<h2>✅ ΒΛΕΠΕΙ (και μπορεί να δουλέψει)</h2>
+<table><thead><tr><th>Τι</th><th>Πού</th></tr></thead><tbody><tr><td>Site (live)</td><td><code>isp-paideagogiki.vercel.app</code> · <code>isp-kdif-amea.gr</code> (μετά το DNS)</td></tr><tr><td>CMS</td><td><code>isp-paideagogiki.vercel.app/admin</code></td></tr><tr><td>Repo</td><td><code>Panosgr1983/aionweb-isp-paideagogiki</code> (main)</td></tr><tr><td>Βάση</td><td>Supabase <code>rkuyccinatatqqnmqrrm</code>, tenant <code>isp-paideagogiki</code></td></tr><tr><td>Vercel project</td><td><code>isp-paideagogiki</code> (team <code>team_vck7h7tKweIHIuocUbu7fKQw</code>)</td></tr><tr><td>Τοπικός φάκελος (δικός μου/αλήθεια)</td><td><code>Documents/AION FLOW PROJECTS/projects/isp-paideagogiki</code></td></tr></tbody></table>
+<hr/>
+<h2>🟡 ΒΛΕΠΕΙ ΑΛΛΑ ΡΩΤΑ ΠΡΙΝ</h2>
+<ul><li><strong>Deploy στο live</strong> → ρώτα Πάνο.</li><li><strong>Αλλαγή σε production εγγραφή</strong> (UPDATE/DELETE) → backup + παρουσίαση + έγκριση.</li><li><strong>Merge σε main</strong> → μόνο μέσω της ροής που έχει εγκριθεί.</li><li><strong>DNS / nameservers</strong> στο Papaki → μόνο ο Πάνος (χειροκίνητα ή με ρητή οδηγία).</li></ul>
+<hr/>
+<h2>❌ ΔΕΝ ΑΓΓΙΖΕΙ</h2>
+<table><thead><tr><th>Τι</th><th>Γιατί</th></tr></thead><tbody><tr><td>Το <code>dist/</code> του live χωρίς rebuild από το σωστό repo</td><td>Αυτό προκάλεσε το overwrite 04/12</td></tr><tr><td>Service-role key</td><td>Μόνο Windows DPAPI, δεν βγαίνει</td></tr><tr><td>Λογαριασμό πελάτη (<code>admin@isp-paideagogiki.gr</code>) κωδικό</td><td>Χάθηκε/άλλαξε — reset με έγκριση</td></tr><tr><td>Άλλα projects / άλλους clients</td><td>Δεν είναι scope του ISP</td></tr><tr><td><code>melisa-shop</code>, <code>olia</code>, <code>dialogounoisis</code>, <code>goneas-stin-praxi</code></td><td>Ξεχωριστά frozen/protected projects</td></tr></tbody></table>
+<hr/>
+<h2>🔑 ΚΑΝΟΝΑΣ ΧΡΥΣΟΣ</h2>
+<blockquote><strong>Πριν από κάθε deploy:</strong> <code>git log -5</code> + <code>git fetch</code> + <strong>ρώτα τον Πάνο</strong>.<br/>Ένας deployer τη φορά. Το live είναι ένα.</blockquote>
+<hr/>
+<h1>HANDOFF — ISP Παιδαγωγική (για OpenClaw MacBook)</h1>
+<p><strong>Έκδοση:</strong> 1.0 · <strong>Ημερομηνία:</strong> 2026-12-04 · <strong>Από:</strong> Jarvis (Windows/Desktop)</p>
+<blockquote>Διάβασέ το <strong>ολόκληρο</strong> πριν κάνεις οτιδήποτε σε αυτό το project.<br/>Συντάχθηκε μετά από συμβάν overwrite στο live (04/12/2026) — σκοπός είναι να μη ξαναγίνει.</blockquote>
+<hr/>
+<h2>1. ΠΟΙΟ ΕΙΝΑΙ ΤΟ «ΑΛΗΘΙΝΟ» LIVE</h2>
+<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Domain (προσωρινό)</strong></td><td>https://isp-paideagogiki.vercel.app</td></tr><tr><td><strong>Domain (υπό σύνδεση)</strong></td><td><code>isp-kdif-amea.gr</code> (+ www) — προστέθηκε στο Vercel, <strong>λείπει DNS</strong></td></tr><tr><td><strong>Vercel project</strong></td><td><code>isp-paideagogiki</code> (<code>prj_HwnkSVhwofyAt5BzWc64qX5B2zvs</code>, team <code>team_vck7h7tKweIHIuocUbu7fKQw</code>)</td></tr><tr><td><strong>Git repo</strong></td><td>https://github.com/Panosgr1983/aionweb-isp-paideagogiki.git</td></tr><tr><td><strong>Τοπικό repo (authoritative)</strong></td><td><code>C:\Users\USER\Documents\AION FLOW PROJECTS\projects\isp-paideagogiki</code></td></tr></tbody></table>
+<p><strong>ΚΑΝΟΝΑΣ:</strong> το live είναι <strong>ένα</strong>. Δεν υπάρχει «demo build» που μπορεί να ανέβει πάνω στο live.</p>
+<hr/>
+<h2>2. ΒΑΣΗ ΔΕΔΟΜΕΝΩΝ (μία, κοινή)</h2>
+<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Supabase</strong></td><td><code>https://rkuyccinatatqqnmqrrm.supabase.co</code></td></tr><tr><td><strong>Tenant</strong></td><td><code>isp-paideagogiki</code> / <code>00000000-0000-4000-8000-000000000001</code></td></tr><tr><td><strong>Publishable/anon key</strong></td><td>στο <code>projects/isp-paideagogiki/.env.local</code> (VITE_SUPABASE_ANON_KEY)</td></tr><tr><td><strong>Service role key</strong></td><td>DPAPI secret <code>supabase-isp-live-service-role</code> (μόνο στο Windows PC — <strong>δεν</strong> βγαίνει από εκεί)</td></tr></tbody></table>
+<p><strong>ΚΑΝΟΝΑΣ:</strong> μία βάση. Και τα δύο CMS γράφουν εδώ. Άρα αλλαγή κειμένου από το ένα φαίνεται στο άλλο μέσα σε ~60".</p>
+<hr/>
+<h2>3. ΠΟΙΟ CMS</h2>
+<h3>✅ ΠΡΟΤΕΙΝΟΜΕΝΟ: ενσωματωμένο CMS</h3>
+<ul><li><strong>URL:</strong> https://isp-paideagogiki.vercel.app/admin</li><li>Είναι <strong>μέσα στο ίδιο site</strong> → WYSIWYG, βλέπεις το αποτέλεσμα όπως βγαίνει.</li><li>Panels: Πίνακας · Ρυθμίσεις Site · Ιστορικό · Υπηρεσίες · Περιοχές · Αρθρογραφία · FAQ · Media · Μηνύματα · SEO · Χρήστες/Κατάσταση (super admin).</li></ul>
+<h3>➖ ΔΕΥΤΕΡΕΥΟΝ: AION FLOW (<code>aion-flowv2.vercel.app</code>)</h3>
+<ul><li>Το multi-tenant προϊόν AION — για scale, όχι κύριο εργαλείο για αυτόν τον πελάτη.</li><li>⚠️ Ο κωδικός που κυκλοφόρησε για αυτό <strong>δεν δουλεύει</strong> (ελέγχθηκε 04/12/2026: <code>Invalid login credentials</code>).</li></ul>
+<hr/>
+<h2>4. ΛΟΓΑΡΙΑΣΜΟΙ (επιβεβαιωμένα ID)</h2>
+<table><thead><tr><th>Email</th><th>Ρόλος</th><th>Super admin</th><th>ID</th></tr></thead><tbody><tr><td><code>info@aionweb.gr</code></td><td>admin</td><td>✅ ναι</td><td><code>d7a64524-4afc-48b3-8128-a56b71c0b07c</code></td></tr><tr><td><code>admin@isp-paideagogiki.gr</code></td><td>admin</td><td>❌ όχι</td><td><code>5d4de191-433f-4789-87b9-21df77ee3f75</code></td></tr></tbody></table>
+<ul><li>Το <code>info@aionweb.gr</code> = <strong>δικό μας</strong> super admin (πλήρη δικαιώματα σε όλα).</li><li>Το <code>admin@isp-paideagogiki.gr</code> = <strong>πελάτη</strong> (Φώτης).</li><li>⚠️ <strong>Κωδικοί δεν γράφονται σε αυτό το αρχείο.</strong> Ο κωδικός του <code>info@aionweb.gr</code> δίνεται ξεχωριστά από τον Πάνο. Ο κωδικός του πελάτη έχει αλλάξει/χαθεί — reset μόνο με έγκριση Πάνου.</li></ul>
+<hr/>
+<h2>5. ΠΕΔΙΑ-ΚΛΕΙΔΙΑ (CMS → Ρυθμίσεις Site)</h2>
+<table><thead><tr><th>Ομάδα</th><th>Keys</th></tr></thead><tbody><tr><td>Hero (1η διαφάνεια)</td><td><code>hero_*</code>, <code>hero_cta_primary_*</code>, <code>hero_cta_secondary_*</code>, <strong><code>hero_cta_eopyy_text</code> / <code>hero_cta_eopyy_sub</code> / <code>hero_cta_eopyy_link</code></strong></td></tr><tr><td>Δεσμεύσεις</td><td><code>principles_*</code> (⚠️ τίτλος = «Τέσσερις δεσμεύσεις», τα values είναι <strong>4</strong>)</td></tr><tr><td>Στατιστικά</td><td><code>school_stat_1..4_*</code> (⚠️ #4 «Υπηρεσίες φροντίδας» = <strong>8</strong>, όχι 12)</td></tr><tr><td>Εξυπηρετούμενοι</td><td>categories με <code>kind='beneficiary'</code> (⚠️ «Νοητική Υστέρηση» <strong>πρέπει</strong> να έχει kind)</td></tr></tbody></table>
+<p><strong>Κανόνας ΕΟΠΥΥ:</strong> για να κρυφτεί το badge → άδειασε το <code>hero_cta_eopyy_text</code> (μόνο αυτό).</p>
+<hr/>
+<h2>6. ΤΙ ΕΠΙΤΡΕΠΕΤΑΙ / ΤΙ ΟΧΙ</h2>
+<h3>✅ Ελεύθερα</h3>
+<ul><li>Αλλαγή <strong>κειμένου</strong> από το CMS (settings, services, FAQ, blog, media).</li><li>INSERT νέων εγγραφών.</li><li>Commits σε <strong>dev branch</strong>.</li></ul>
+<h3>🟡 Μόνο με έγκριση Πάνου</h3>
+<ul><li><strong>Deploy στο live</strong> (<code>isp-paideagogiki.vercel.app</code> / <code>isp-kdif-amea.gr</code>).</li><li><strong>UPDATE/DELETE</strong> υπάρχουσας production εγγραφής (backup + παρουσίαση πρώτα).</li><li>Merge σε <code>main</code> (production).</li></ul>
+<h3>❌ Ποτέ</h3>
+<ul><li>Deploy πάνω στο live χωρίς συνεννόηση (αυτό προκάλεσε το συμβάν 04/12).</li><li>Εικασίες για credentials — <strong>δοκίμασε ή ρώτα</strong>.</li><li>Αλλαγή DNS/nameservers χωρίς Πάνο.</li><li>Εκτύπωση/διαμοιρασμός service-role key.</li></ul>
+<hr/>
+<h2>7. ΙΣΤΟΡΙΚΟ ΣΥΜΒΑΝΤΟΣ 04/12/2026</h2>
+<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Τι έγινε</td><td>Ο MacBook έκανε rebuild+deploy από δικό του clone, <strong>πάνω</strong> από το δικό μου deploy.</td></tr><tr><td>Αποτέλεσμα</td><td>Badge ΕΟΠΥΥ 232px → <strong>464px</strong>, αφαιρέθηκε το gradient κάτω από το hero.</td></tr><tr><td>Απόφαση Πάνου</td><td><strong>Κρατάμε τις τωρινές (464px, χωρίς gradient).</strong></td></tr><tr><td>Μάθημα</td><td>Ένα live, ένας deployer τη φορά. Συνεννόηση πριν κάθε deploy.</td></tr></tbody></table>
+<hr/>
+<h2>8. ΠΡΙΝ ΚΑΝΕΙΣ ΟΤΙΔΗΠΟΤΕ — CHECKLIST</h2>
+<ol><li>[ ] <code>git -C &lt;repo&gt; log --oneline -5</code> → δες τα τελευταία commits, <strong>μη προσπερνάς</strong> άλλου.</li><li>[ ] <code>git fetch &amp;&amp; git status</code> → είσαι up to date με <code>origin/main</code>;</li><li>[ ] Αν σκοπεύεις deploy: <strong>ρώτα τον Πάνο πρώτα</strong>.</li><li>[ ] Αν αλλάζεις κείμενο: από το <strong><code>/admin</code></strong>, όχι από κώδικα.</li><li>[ ] Μετά από κάθε αλλαγή: επαλήθευση με screenshot στο live.</li></ol>
+<hr/>
+<h2>9. ΕΠΙΚΟΙΝΩΝΙΑ ΜΕΤΑΞΥ AGENTS</h2>
+<ul><li>Handoff log: <code>ops/handoff.jsonl</code> (τύποι: request / claim / result / note)</li><li>Πρωτόκολλο: <code>ops/HANDOFF.md</code></li><li><strong>Κανόνας:</strong> πριν από deploy, γράψε <code>request</code> και περίμενε <code>claim</code>. Ένας desktop writer τη φορά.</li></ul>
+</div>
+
+<footer>Παράχθηκε από Jarvis · AION Web Solutions · Δεν περιέχει κωδικούς ή secrets.</footer>
+</div>
+<script>
+function cp(id,btn){
+  const el=document.getElementById(id);
+  el.removeAttribute('readonly'); el.focus(); el.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  if(navigator.clipboard){ navigator.clipboard.writeText(el.value).catch(()=>{}); }
+  el.setAttribute('readonly','');
+  const t=btn.textContent; btn.textContent='Αντιγράφηκε ✓';
+  setTimeout(()=>btn.textContent=t,1600);
+}
+</script>
+</body></html>
